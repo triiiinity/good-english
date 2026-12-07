@@ -103,17 +103,17 @@ a { color: inherit; text-decoration: none; }
 /* Star navigation, down the left side */
 .stars {
   position: absolute;
-  top: 22px;
-  left: 24px;
+  top: 20px;
+  left: 22px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
   z-index: 2;
 }
 
 .star {
-  width: 26px;
-  height: 26px;
+  width: 13px;
+  height: 13px;
   padding: 0;
   border: 0;
   background: none;
@@ -131,7 +131,7 @@ a { color: inherit; text-decoration: none; }
 .star path {
   fill: transparent;
   stroke: #fff;
-  stroke-width: 6;
+  stroke-width: 8;
   stroke-linejoin: round;
   transition: fill 0.4s ease;
 }
@@ -155,6 +155,8 @@ a { color: inherit; text-decoration: none; }
 .section {
   padding: 72px 28px 64px;
 }
+
+.banner-wrap + .section { padding-top: 44px; }
 
 .section + .section { padding-top: 40px; }
 
@@ -253,6 +255,13 @@ a { color: inherit; text-decoration: none; }
   border-top: 1px solid #000;
   margin-top: 40px;
 }
+
+.credit {
+  font-size: 11px;
+  text-transform: lowercase;
+}
+
+.credit a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 .footer-logo img {
   display: block;

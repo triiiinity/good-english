@@ -22,6 +22,7 @@ FOOTER = f'''  <footer class="site-footer">
     <nav class="socials" aria-label="Social media">
 {SOCIALS}
     </nav>
+    <p class="credit"><a href="https://trinitylester.com" target="_blank" rel="noopener">website made by trinity</a></p>
   </footer>'''
 def page(title, body):
     return f'''<!DOCTYPE html>
