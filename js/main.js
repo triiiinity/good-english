@@ -1,13 +1,31 @@
-// Banner gallery: hazy crossfade between slides
+// Banner gallery: hazy crossfade, star navigation, caption on hover
 (function () {
-  const slides = document.querySelectorAll('.banner .slide');
-  if (slides.length < 2) return;
-  let i = 0;
-  setInterval(() => {
+  const banner = document.querySelector('.banner');
+  if (!banner) return;
+  const slides = banner.querySelectorAll('.slide');
+  const stars = banner.querySelectorAll('.star');
+  const caption = document.querySelector('.banner-caption');
+  const INTERVAL = 6000; // time each photo stays up (ms)
+  let i = 0, timer = null, hovering = false;
+
+  const show = (n) => {
     slides[i].classList.remove('active');
-    i = (i + 1) % slides.length;
+    stars[i] && stars[i].classList.remove('active');
+    i = n;
     slides[i].classList.add('active');
-  }, 6000); // time each photo stays up (ms)
+    stars[i] && stars[i].classList.add('active');
+    caption.textContent = slides[i].dataset.caption || '';
+  };
+  const start = () => { stop(); if (slides.length > 1) timer = setInterval(() => show((i + 1) % slides.length), INTERVAL); };
+  const stop = () => { clearInterval(timer); timer = null; };
+
+  stars.forEach((star, n) => star.addEventListener('click', () => { show(n); if (!hovering) start(); }));
+
+  banner.addEventListener('mouseenter', () => { hovering = true; stop(); caption.classList.add('show'); });
+  banner.addEventListener('mouseleave', () => { hovering = false; start(); caption.classList.remove('show'); });
+
+  caption.textContent = slides[0].dataset.caption || '';
+  start();
 })();
 
 // Newsletter pop-up (home page only). Shows once per visit, after a short delay.

@@ -74,11 +74,8 @@ a { color: inherit; text-decoration: none; }
 .banner .slide {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 30%;
   opacity: 0;
+  pointer-events: none;
   filter: blur(8px) brightness(1.05);
   transform: scale(1.03);
   transition:
@@ -89,8 +86,167 @@ a { color: inherit; text-decoration: none; }
 
 .banner .slide.active {
   opacity: 1;
+  pointer-events: auto;
   filter: blur(0) brightness(1);
   transform: scale(1);
+}
+
+.banner .slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  display: block;
+}
+
+/* Star navigation, down the left side */
+.stars {
+  position: absolute;
+  top: 22px;
+  left: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 2;
+}
+
+.star {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.55));
+}
+
+.star svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.star path {
+  fill: transparent;
+  stroke: #fff;
+  stroke-width: 6;
+  stroke-linejoin: round;
+  transition: fill 0.4s ease;
+}
+
+.star:hover path { fill: rgba(255, 255, 255, 0.4); }
+.star.active path { fill: #fff; }
+
+/* Caption that appears under the banner on hover */
+.banner-caption {
+  height: 44px;
+  padding: 14px 28px 0;
+  font-size: 12px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.banner-caption.show { opacity: 1; }
+
+/* ---------- Home sections ---------- */
+
+.section {
+  padding: 36px 28px 20px;
+}
+
+.section-title {
+  font-size: 12px;
+  font-weight: normal;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 18px;
+}
+
+/* Recent press */
+.press-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.press-img {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #eee;
+  margin-bottom: 12px;
+}
+
+.press-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: opacity 0.3s;
+}
+
+.press-card:hover .press-img img { opacity: 0.85; }
+
+.press-date { font-size: 11px; margin-bottom: 4px; }
+
+.press-card h3 {
+  font-size: 13px;
+  font-weight: normal;
+  margin-bottom: 6px;
+}
+
+.press-card:hover h3 { text-decoration: underline; text-underline-offset: 3px; }
+
+.press-summary { font-size: 12px; }
+
+/* Artists */
+.artist-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 24px;
+  padding-bottom: 20px;
+}
+
+.artist { position: relative; }
+
+.artist-img {
+  aspect-ratio: 1 / 1;
+  background: #e8e8e8 center / cover no-repeat;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  transform-origin: center;
+}
+
+.artist:hover { z-index: 2; }
+
+.artist:hover .artist-img {
+  transform: scale(1.1);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.artist p {
+  font-size: 12px;
+  margin-top: 10px;
+  transition: transform 0.35s ease;
+}
+
+.artist:hover p { transform: translateY(6%); }
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 56px 28px 48px;
+  border-top: 1px solid #000;
+  margin-top: 40px;
+}
+
+.footer-logo img {
+  display: block;
+  height: 26px;
+  width: auto;
 }
 
 /* ---------- Placeholder pages ---------- */
@@ -198,4 +354,8 @@ a { color: inherit; text-decoration: none; }
     padding: 16px 18px;
   }
   .site-nav { gap: 18px; }
+  .section { padding: 28px 18px 16px; }
+  .press-grid { grid-template-columns: 1fr; }
+  .artist-grid { grid-template-columns: repeat(2, 1fr); }
+  .banner-caption { padding: 12px 18px 0; }
 }
