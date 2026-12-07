@@ -3,7 +3,7 @@ Run from the repo root:  python3 tools/build-pages.py
 """
 import os
 
-NAV = [("index.html", "Home"), ("artists.html", "Artists"), ("store.html", "Store"), ("contact.html", "Contact Us")]
+NAV = [("index.html", "Home"), ("artists.html", "Artists"), ("store.html", "Store"), ("contact.html", "Contact")]
 
 ARTISTS = [  # (name as written, slug)
     ("bloodsports", "bloodsports"),
@@ -200,6 +200,12 @@ def artist_page(name, slug):
       <div class="artist-photo"><img src="{p}images/artists/{slug}.jpg" alt="{name}"></div>
       <div class="artist-info">
         <h1 class="artist-name">{name}</h1>
+        <nav class="socials artist-socials" aria-label="{name} on social media">
+          <a href="#" aria-label="{name} on Instagram"><img src="{p}icons/instagram.svg" alt=""></a>
+          <a href="#" aria-label="{name} on TikTok"><img src="{p}icons/tiktok.svg" alt=""></a>
+          <a href="#" aria-label="{name} on Bandcamp"><img src="{p}icons/bandcamp.svg" alt=""></a>
+          <a href="#" aria-label="{name} on YouTube"><img src="{p}icons/youtube.svg" alt=""></a>
+        </nav>
         <p class="artist-links">
           <a href="{p}store.html?filter=vinyl">Vinyl</a>
           <a href="{p}store.html?filter=cd">CDs</a>
@@ -273,4 +279,4 @@ page("artists.html", "Artists — Good English Records", "Artists", artists)
 for name, slug in ARTISTS:
     page(f"artists/{slug}.html", f"{name} — Good English Records", "Artists", artist_page(name, slug))
 page("store.html", "Store — Good English Records", "Store", store)
-page("contact.html", "Contact Us — Good English Records", "Contact Us", contact)
+page("contact.html", "Contact — Good English Records", "Contact", contact)

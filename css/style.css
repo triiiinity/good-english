@@ -185,10 +185,10 @@ a { color: inherit; text-decoration: none; }
 /* ---------- Home sections ---------- */
 
 .section {
-  padding: 72px 28px 64px;
+  padding: 72px 28px 88px;
 }
 
-.banner-wrap + .section { padding-top: 44px; }
+.banner-wrap + .section { padding-top: 68px; }
 
 .section + .section { padding-top: 40px; }
 
@@ -279,18 +279,18 @@ a { color: inherit; text-decoration: none; }
 .section-dark {
   background: #000;
   color: #fff;
-  padding-top: 64px;
-  padding-bottom: 72px;
+  padding-top: 80px;
+  padding-bottom: 88px;
 }
 
-.section + .section-dark { padding-top: 64px; }
+.section + .section-dark { padding-top: 80px; }
 .section-dark .artist-img { background-color: #222; }
 .section-dark .artist:hover .artist-img { box-shadow: 0 8px 28px rgba(255, 255, 255, 0.08); }
 
 /* ---------- Newsletter signup (inline) ---------- */
 
 .section-signup { padding-top: 72px; padding-bottom: 16px; }
-.section + .section-signup { padding-top: 72px; }
+.section + .section-signup { padding-top: 88px; }
 
 .signup {
   max-width: 520px;
@@ -446,6 +446,10 @@ a { color: inherit; text-decoration: none; }
   font-weight: 800;
   line-height: 1.1;
   margin-bottom: 14px;
+}
+
+.artist-socials {
+  margin-bottom: 20px;
 }
 
 .artist-links {
