@@ -105,6 +105,18 @@ def artist_cards(p, cls):
       </a>''' for name, slug in ARTISTS)
 
 
+def signup(extra_class=""):
+    return f'''<div class="signup {extra_class}">
+      <h2 class="signup-title">Join the Newsletter</h2>
+      <p class="signup-text">New releases, shows and news from Good English Records.</p>
+      <form class="signup-form">
+        <input type="email" placeholder="Email address" aria-label="Email address" required>
+        <button type="submit">Sign Up</button>
+      </form>
+      <p class="signup-thanks">Thanks for signing up.</p>
+    </div>'''
+
+
 # ---------- Home ----------
 def home(p):
     slides = "\n".join(f'      <a class="slide{" active" if i == 0 else ""}" href="{l}" data-caption="{c}"><img src="{s}" alt=""></a>'
@@ -134,11 +146,15 @@ def home(p):
     </div>
   </section>
 
-  <section class="section">
+  <section class="section section-dark">
     <h2 class="section-title">Artists</h2>
     <div class="artist-grid">
 {artist_cards(p, "")}
     </div>
+  </section>
+
+  <section class="section section-signup">
+    {signup()}
   </section>
 
   <div class="newsletter" id="newsletter" role="dialog" aria-modal="true" aria-labelledby="newsletter-title">
@@ -189,6 +205,7 @@ def store(p):
         <p class="product-price">{price}</p>
       </a>''' for n, price, cat in PRODUCTS)
     return f'''  <main class="store-page">
+    <div class="store-logo"><img src="{p}images/logo.png" alt="Good English Records"></div>
     <nav class="store-filters" aria-label="Filter products">
       <button class="filter active" data-filter="all">All Products</button>
       <button class="filter" data-filter="vinyl">Vinyl</button>
@@ -208,6 +225,7 @@ def contact(p):
       <h1>Good English Records</h1>
 {bio}
       <p class="contact-email"><a href="mailto:{EMAIL}">{EMAIL}</a></p>
+      {signup("signup-left")}
     </div>
     <form class="contact-form" data-to="{EMAIL}">
       <label>Name<input type="text" name="name" required></label>

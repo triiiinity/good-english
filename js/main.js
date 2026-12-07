@@ -98,3 +98,11 @@
     });
   });
 })();
+
+// Inline newsletter signups (placeholder until connected to Kit)
+document.querySelectorAll('.signup-form').forEach((form) => {
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    form.closest('.signup').classList.add('done');
+  });
+});
