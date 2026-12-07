@@ -193,7 +193,7 @@ a { color: inherit; text-decoration: none; }
 .section + .section { padding-top: 40px; }
 
 .section-title {
-  font-size: 22px;
+  font-size: 18px;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -320,7 +320,7 @@ a { color: inherit; text-decoration: none; }
 .artist-names {
   list-style: none;
   margin: 72px 0 24px;
-  text-align: center;
+  text-align: right;
 }
 
 .artist-names li + li { margin-top: 6px; }
