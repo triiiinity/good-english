@@ -187,11 +187,43 @@ def artists(p):
 
 
 def artist_page(name, slug):
+    tracks = "\n".join(f'''        <li class="track" data-src="">
+          <button class="track-play" aria-label="Play Track title {n}"><span class="icon-play"></span></button>
+          <span class="track-num">{n:02d}</span>
+          <span class="track-title">Track title {n}</span>
+          <span class="track-time">0:00</span>
+        </li>''' for n in range(1, 5))
+
     def body(p):
         return f'''  <main class="artist-detail">
-    <div class="artist-hero"><img src="{p}images/artists/{slug}-wide.jpg" alt="{name}"></div>
-    <h1 class="artist-name">{name}</h1>
-    <p class="artist-bio">Bio coming soon.</p>
+    <div class="artist-top">
+      <div class="artist-photo"><img src="{p}images/artists/{slug}.jpg" alt="{name}"></div>
+      <div class="artist-info">
+        <h1 class="artist-name">{name}</h1>
+        <p class="artist-links">
+          <a href="{p}store.html?filter=vinyl">Vinyl</a>
+          <a href="{p}store.html?filter=cd">CDs</a>
+        </p>
+        <p class="artist-bio">Bio placeholder. A few sentences about {name} will go here: where they're from, who's in the band, how they formed, their sound and recent releases. A second sentence or two can cover press quotes, upcoming shows or what's coming next.</p>
+      </div>
+    </div>
+
+    <section class="player" aria-label="Listen to {name}">
+      <h2 class="player-title">Listen</h2>
+      <div class="player-now">
+        <button class="player-main" aria-label="Play"><span class="icon-play"></span></button>
+        <div class="player-meta">
+          <p class="player-track">Select a track</p>
+          <div class="player-bar"><div class="player-progress"></div></div>
+        </div>
+        <span class="player-clock">0:00</span>
+      </div>
+      <ol class="track-list">
+{tracks}
+      </ol>
+      <audio preload="none"></audio>
+    </section>
+
     <p class="back-link"><a href="{p}artists.html">&larr; All artists</a></p>
   </main>'''
     return body

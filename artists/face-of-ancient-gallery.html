@@ -27,9 +27,57 @@
   </header>
 
   <main class="artist-detail">
-    <div class="artist-hero"><img src="../images/artists/face-of-ancient-gallery-wide.jpg" alt="face of ancient gallery"></div>
-    <h1 class="artist-name">face of ancient gallery</h1>
-    <p class="artist-bio">Bio coming soon.</p>
+    <div class="artist-top">
+      <div class="artist-photo"><img src="../images/artists/face-of-ancient-gallery.jpg" alt="face of ancient gallery"></div>
+      <div class="artist-info">
+        <h1 class="artist-name">face of ancient gallery</h1>
+        <p class="artist-links">
+          <a href="../store.html?filter=vinyl">Vinyl</a>
+          <a href="../store.html?filter=cd">CDs</a>
+        </p>
+        <p class="artist-bio">Bio placeholder. A few sentences about face of ancient gallery will go here: where they're from, who's in the band, how they formed, their sound and recent releases. A second sentence or two can cover press quotes, upcoming shows or what's coming next.</p>
+      </div>
+    </div>
+
+    <section class="player" aria-label="Listen to face of ancient gallery">
+      <h2 class="player-title">Listen</h2>
+      <div class="player-now">
+        <button class="player-main" aria-label="Play"><span class="icon-play"></span></button>
+        <div class="player-meta">
+          <p class="player-track">Select a track</p>
+          <div class="player-bar"><div class="player-progress"></div></div>
+        </div>
+        <span class="player-clock">0:00</span>
+      </div>
+      <ol class="track-list">
+        <li class="track" data-src="">
+          <button class="track-play" aria-label="Play Track title 1"><span class="icon-play"></span></button>
+          <span class="track-num">01</span>
+          <span class="track-title">Track title 1</span>
+          <span class="track-time">0:00</span>
+        </li>
+        <li class="track" data-src="">
+          <button class="track-play" aria-label="Play Track title 2"><span class="icon-play"></span></button>
+          <span class="track-num">02</span>
+          <span class="track-title">Track title 2</span>
+          <span class="track-time">0:00</span>
+        </li>
+        <li class="track" data-src="">
+          <button class="track-play" aria-label="Play Track title 3"><span class="icon-play"></span></button>
+          <span class="track-num">03</span>
+          <span class="track-title">Track title 3</span>
+          <span class="track-time">0:00</span>
+        </li>
+        <li class="track" data-src="">
+          <button class="track-play" aria-label="Play Track title 4"><span class="icon-play"></span></button>
+          <span class="track-num">04</span>
+          <span class="track-title">Track title 4</span>
+          <span class="track-time">0:00</span>
+        </li>
+      </ol>
+      <audio preload="none"></audio>
+    </section>
+
     <p class="back-link"><a href="../artists.html">&larr; All artists</a></p>
   </main>
 

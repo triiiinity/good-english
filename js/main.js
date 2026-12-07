@@ -61,11 +61,16 @@
   const filters = document.querySelectorAll('.store-filters .filter');
   if (!filters.length) return;
   const products = document.querySelectorAll('.product');
-  filters.forEach((btn) => btn.addEventListener('click', () => {
+  const apply = (btn) => {
     filters.forEach((b) => b.classList.toggle('active', b === btn));
     const f = btn.dataset.filter;
     products.forEach((p) => p.classList.toggle('hidden', f !== 'all' && p.dataset.category !== f));
-  }));
+  };
+  filters.forEach((btn) => btn.addEventListener('click', () => apply(btn)));
+  // store.html?filter=vinyl or ?filter=cd opens with that tab selected
+  const wanted = new URLSearchParams(location.search).get('filter');
+  const match = wanted && document.querySelector('.filter[data-filter="' + wanted + '"]');
+  if (match) apply(match);
 })();
 
 // Contact form: opens the visitor's email app with the message filled in
@@ -106,3 +111,68 @@ document.querySelectorAll('.signup-form').forEach((form) => {
     form.closest('.signup').classList.add('done');
   });
 });
+
+// Artist audio player. Each track's audio file goes in its data-src attribute.
+(function () {
+  const player = document.querySelector('.player');
+  if (!player) return;
+  const audio = player.querySelector('audio');
+  const tracks = [...player.querySelectorAll('.track')];
+  const mainBtn = player.querySelector('.player-main');
+  const label = player.querySelector('.player-track');
+  const bar = player.querySelector('.player-bar');
+  const progress = player.querySelector('.player-progress');
+  const clock = player.querySelector('.player-clock');
+  let current = -1;
+
+  const fmt = (s) => isFinite(s) ? Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0') : '0:00';
+  const setIcon = (btn, playing) => { btn.innerHTML = '<span class="' + (playing ? 'icon-pause' : 'icon-play') + '"></span>'; };
+  const refresh = () => {
+    const playing = !audio.paused;
+    setIcon(mainBtn, playing);
+    tracks.forEach((t, n) => {
+      t.classList.toggle('playing', n === current && playing);
+      setIcon(t.querySelector('.track-play'), n === current && playing);
+    });
+  };
+
+  const load = (n) => {
+    const t = tracks[n];
+    current = n;
+    label.textContent = t.querySelector('.track-title').textContent;
+    if (!t.dataset.src) {
+      label.textContent += ' (audio coming soon)';
+      audio.removeAttribute('src');
+      refresh();
+      return false;
+    }
+    audio.src = t.dataset.src;
+    return true;
+  };
+
+  tracks.forEach((t, n) => t.querySelector('.track-play').addEventListener('click', () => {
+    if (n === current && !audio.paused) { audio.pause(); return; }
+    if (n !== current && !load(n)) return;
+    audio.play().catch(() => {});
+  }));
+
+  mainBtn.addEventListener('click', () => {
+    if (current === -1 && !load(0)) return;
+    if (!audio.getAttribute('src')) return;
+    audio.paused ? audio.play().catch(() => {}) : audio.pause();
+  });
+
+  bar.addEventListener('click', (e) => {
+    if (!audio.duration) return;
+    const r = bar.getBoundingClientRect();
+    audio.currentTime = ((e.clientX - r.left) / r.width) * audio.duration;
+  });
+
+  audio.addEventListener('play', refresh);
+  audio.addEventListener('pause', refresh);
+  audio.addEventListener('timeupdate', () => {
+    progress.style.width = audio.duration ? (audio.currentTime / audio.duration) * 100 + '%' : '0';
+    clock.textContent = fmt(audio.currentTime);
+  });
+  audio.addEventListener('ended', () => { if (current + 1 < tracks.length && load(current + 1)) audio.play().catch(() => {}); else refresh(); });
+})();
