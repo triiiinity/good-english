@@ -70,7 +70,7 @@ home = header("Home") + f'''
   </section>
 
   <section class="section">
-    <h2 class="section-title">Recent Press</h2>
+    <h2 class="section-title">Announcements</h2>
     <div class="press-grid">
 {press}
     </div>
