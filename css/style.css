@@ -269,6 +269,163 @@ a { color: inherit; text-decoration: none; }
   width: auto;
 }
 
+/* ---------- Artists page ---------- */
+
+.artists-page { padding: 64px 28px 40px; }
+
+.artist-grid-large {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 48px 40px;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.artist-grid-large .artist { width: calc((100% - 80px) / 3); }
+.artist-grid-large .artist p { font-size: 13px; margin-top: 14px; }
+.artist-grid-large .artist:hover .artist-img { transform: scale(1.05); }
+.artist-grid-large .artist:hover p { transform: translateY(10px) scale(1.1); }
+
+/* Individual artist page */
+.artist-detail {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 48px 28px 40px;
+}
+
+.artist-hero img { width: 100%; display: block; }
+
+.artist-name {
+  font-size: 15px;
+  font-weight: normal;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 28px 0 10px;
+}
+
+.artist-bio { font-size: 13px; max-width: 640px; }
+.back-link { font-size: 12px; margin-top: 40px; }
+.back-link a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Store ---------- */
+
+.store-page { padding: 48px 28px 40px; }
+
+.store-filters {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  margin-bottom: 48px;
+}
+
+.filter {
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0 0 4px;
+  border-bottom: 1px solid transparent;
+  cursor: pointer;
+}
+
+.filter:hover { opacity: 0.5; }
+.filter.active { border-bottom-color: #000; }
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 48px 32px;
+}
+
+.product.hidden { display: none; }
+
+.product-img {
+  aspect-ratio: 1 / 1;
+  background: #e8e8e8 center / cover no-repeat;
+  margin-bottom: 12px;
+  transition: opacity 0.3s;
+}
+
+.product:hover .product-img { opacity: 0.85; }
+.product-name { font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+.product-price { font-size: 12px; margin-top: 2px; }
+
+/* ---------- Contact ---------- */
+
+.contact-page {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 72px 28px 56px;
+}
+
+.contact-info h1 {
+  font-size: 15px;
+  font-weight: normal;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 20px;
+}
+
+.contact-info p {
+  font-size: 13px;
+  text-align: justify;
+  margin-bottom: 14px;
+}
+
+.contact-info .contact-email { margin-top: 28px; text-align: left; }
+.contact-email a { text-decoration: underline; text-underline-offset: 3px; }
+
+.contact-form {
+  border: 1px solid #000;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.contact-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.contact-form input,
+.contact-form textarea {
+  border: 1px solid #000;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 13px;
+  text-transform: none;
+  letter-spacing: normal;
+  resize: vertical;
+  outline: none;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus { box-shadow: inset 0 0 0 1px #000; }
+
+.contact-form button {
+  align-self: flex-start;
+  border: 0;
+  background: #000;
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 11px 28px;
+  cursor: pointer;
+}
+
 /* ---------- Placeholder pages ---------- */
 
 .placeholder {
@@ -379,4 +536,11 @@ a { color: inherit; text-decoration: none; }
   .press-grid { grid-template-columns: 1fr; }
   .artist-grid { grid-template-columns: repeat(2, 1fr); }
   .banner-caption { padding: 12px 18px 0; }
+  .artist-grid-large .artist { width: calc((100% - 40px) / 2); }
+  .product-grid { grid-template-columns: repeat(2, 1fr); gap: 32px 18px; }
+  .contact-page { grid-template-columns: 1fr; gap: 40px; padding: 48px 18px; }
+}
+
+@media (min-width: 641px) and (max-width: 1000px) {
+  .product-grid { grid-template-columns: repeat(3, 1fr); }
 }

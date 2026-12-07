@@ -55,3 +55,28 @@
     setTimeout(close, 2000);
   });
 })();
+
+// Store filters: All Products / Vinyl / CDs
+(function () {
+  const filters = document.querySelectorAll('.store-filters .filter');
+  if (!filters.length) return;
+  const products = document.querySelectorAll('.product');
+  filters.forEach((btn) => btn.addEventListener('click', () => {
+    filters.forEach((b) => b.classList.toggle('active', b === btn));
+    const f = btn.dataset.filter;
+    products.forEach((p) => p.classList.toggle('hidden', f !== 'all' && p.dataset.category !== f));
+  }));
+})();
+
+// Contact form: opens the visitor's email app with the message filled in
+(function () {
+  const form = document.querySelector('.contact-form');
+  if (!form) return;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = new FormData(form);
+    const subject = encodeURIComponent('Message from ' + d.get('name'));
+    const body = encodeURIComponent(d.get('message') + '\n\n— ' + d.get('name') + ' (' + d.get('email') + ')');
+    window.location.href = 'mailto:' + form.dataset.to + '?subject=' + subject + '&body=' + body;
+  });
+})();

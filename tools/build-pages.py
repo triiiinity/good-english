@@ -1,77 +1,134 @@
-pages = [("index.html","Home"),("artists.html","Artists"),("store.html","Store"),("contact.html","Contact")]
-SOCIALS = '''        <a href="https://www.instagram.com/goodenglishrecords" target="_blank" rel="noopener" aria-label="Instagram"><img src="icons/instagram.svg" alt=""></a>
-        <a href="https://www.tiktok.com/@goodenglishrecords" target="_blank" rel="noopener" aria-label="TikTok"><img src="icons/tiktok.svg" alt=""></a>
-        <a href="#" aria-label="Bandcamp"><img src="icons/bandcamp.svg" alt=""></a>
-        <a href="#" aria-label="YouTube"><img src="icons/youtube.svg" alt=""></a>'''
-STAR = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 C53 36 64 47 96 50 C64 53 53 64 50 96 C47 64 36 53 4 50 C36 47 47 36 50 4 Z"/></svg>'
-def header(cur):
-    nav = "\n".join(f'      <a href="{f}"{" aria-current=\"page\"" if n==cur else ""}>{"Contact Us" if n=="Contact" else n}</a>' for f,n in pages)
+"""Builds every HTML page from shared pieces (header, footer, data).
+Run from the repo root:  python3 tools/build-pages.py
+"""
+import os
+
+NAV = [("index.html", "Home"), ("artists.html", "Artists"), ("store.html", "Store"), ("contact.html", "Contact Us")]
+
+ARTISTS = [  # (name as written, slug)
+    ("bloodsports", "bloodsports"),
+    ("Family Vision", "family-vision"),
+    ("Victoryland", "victoryland"),
+    ("face of ancient gallery", "face-of-ancient-gallery"),
+    ("proun", "proun"),
+]
+
+SLIDES = [  # (image, hover caption, press release link)
+    ("images/artists-1.jpg", "Press release headline one — caption goes here", "#"),
+    ("images/artists-2.jpg", "Press release headline two — caption goes here", "#"),
+    ("images/artists-3.jpg", "Press release headline three — caption goes here", "#"),
+]
+
+PRODUCTS = [  # (name, price, category: "vinyl" or "cd")
+    ("Product name 1", "$00.00", "vinyl"),
+    ("Product name 2", "$00.00", "vinyl"),
+    ("Product name 3", "$00.00", "cd"),
+    ("Product name 4", "$00.00", "vinyl"),
+    ("Product name 5", "$00.00", "cd"),
+    ("Product name 6", "$00.00", "vinyl"),
+    ("Product name 7", "$00.00", "cd"),
+]
+
+BIO = [
+    "Good English Records is an independent record label based in New York City and Nashville. "
+    "Founded by artists and music lovers in 2025, we connect talent with their potential by developing artists with a DIY ethos.",
+    "Good English’s mission is to empower independent artists to create work however, whenever and wherever they want. "
+    "We are advocates for artists — prioritizing equity, creative freedom and stability to build partnerships that work for everyone.",
+]
+EMAIL = "team@goodenglishrecords.com"
+
+STAR = ('<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 C53 36 64 47 96 50 C64 53 53 64 50 96 '
+        'C47 64 36 53 4 50 C36 47 47 36 50 4 Z"/></svg>')
+
+
+def socials(p):
+    return f'''        <a href="https://www.instagram.com/goodenglishrecords" target="_blank" rel="noopener" aria-label="Instagram"><img src="{p}icons/instagram.svg" alt=""></a>
+        <a href="https://www.tiktok.com/@goodenglishrecords" target="_blank" rel="noopener" aria-label="TikTok"><img src="{p}icons/tiktok.svg" alt=""></a>
+        <a href="#" aria-label="Bandcamp"><img src="{p}icons/bandcamp.svg" alt=""></a>
+        <a href="#" aria-label="YouTube"><img src="{p}icons/youtube.svg" alt=""></a>'''
+
+
+def header(cur, p):
+    nav = "\n".join(f'      <a href="{p}{f}"{" aria-current=\"page\"" if n == cur else ""}>{n}</a>' for f, n in NAV)
     return f'''  <header class="site-header">
     <div class="header-left">
-      <a class="logo" href="index.html"><img src="images/logo.png" alt="Good English Records"></a>
+      <a class="logo" href="{p}index.html"><img src="{p}images/logo.png" alt="Good English Records"></a>
       <nav class="socials" aria-label="Social media">
-{SOCIALS}
+{socials(p)}
       </nav>
     </div>
     <nav class="site-nav" aria-label="Main">
 {nav}
     </nav>
   </header>'''
-FOOTER = f'''  <footer class="site-footer">
-    <a class="footer-logo" href="index.html"><img src="images/logo.png" alt="Good English Records"></a>
+
+
+def footer(p):
+    return f'''  <footer class="site-footer">
+    <a class="footer-logo" href="{p}index.html"><img src="{p}images/logo.png" alt="Good English Records"></a>
     <nav class="socials" aria-label="Social media">
-{SOCIALS}
+{socials(p)}
     </nav>
     <p class="credit"><a href="https://trinitylester.com" target="_blank" rel="noopener">website made by trinity</a></p>
   </footer>'''
-def page(title, body):
-    return f'''<!DOCTYPE html>
+
+
+def page(path, title, cur, body):
+    p = "../" * path.count("/")
+    html = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title}</title>
-  <link rel="icon" href="images/logo.png">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="{p}images/logo.png">
+  <link rel="stylesheet" href="{p}css/style.css">
 </head>
 <body>
-{body}
+{header(cur, p)}
 
-{FOOTER}
-  <script src="js/main.js"></script>
+{body(p)}
+
+{footer(p)}
+  <script src="{p}js/main.js"></script>
 </body>
 </html>
 '''
-# Banner slides: image, caption, link to press release (placeholders for now)
-slides = [("images/artists-1.jpg","Press release headline one — caption goes here","#"),
-          ("images/artists-2.jpg","Press release headline two — caption goes here","#"),
-          ("images/artists-3.jpg","Press release headline three — caption goes here","#")]
-slide_html = "\n".join(f'      <a class="slide{" active" if i==0 else ""}" href="{l}" data-caption="{c}"><img src="{s}" alt=""></a>' for i,(s,c,l) in enumerate(slides))
-star_html = "\n".join(f'      <button class="star{" active" if i==0 else ""}" aria-label="Show photo {i+1}">{STAR}</button>' for i in range(len(slides)))
-press = "\n".join(f'''      <a class="press-card" href="#">
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    open(path, "w").write(html)
+
+
+def artist_cards(p, cls):
+    return "\n".join(f'''      <a class="artist" href="{p}artists/{slug}.html">
+        <div class="artist-img" style="background-image: url('{p}images/artists/{slug}.jpg')"></div>
+        <p>{name}</p>
+      </a>''' for name, slug in ARTISTS)
+
+
+# ---------- Home ----------
+def home(p):
+    slides = "\n".join(f'      <a class="slide{" active" if i == 0 else ""}" href="{l}" data-caption="{c}"><img src="{s}" alt=""></a>'
+                       for i, (s, c, l) in enumerate(SLIDES))
+    stars = "\n".join(f'      <button class="star{" active" if i == 0 else ""}" aria-label="Show photo {i + 1}">{STAR}</button>'
+                      for i in range(len(SLIDES)))
+    press = "\n".join(f'''      <a class="press-card" href="#">
         <div class="press-img"><img src="{s}" alt=""></div>
         <p class="press-date">Month DD, 2026</p>
-        <h3>Press release title {i+1}</h3>
+        <h3>Press release title {i + 1}</h3>
         <p class="press-summary">A one- or two-sentence summary of the announcement goes here, giving readers the gist before they click through.</p>
-      </a>''' for i,(s,_,_) in enumerate(slides))
-artists = "\n".join(f'''      <a class="artist" href="#">
-        <div class="artist-img"></div>
-        <p>Band Name {i}</p>
-      </a>''' for i in range(1,6))
-home = header("Home") + f'''
-
-  <section class="banner-wrap" aria-label="Featured press">
+      </a>''' for i, (s, _, _) in enumerate(SLIDES))
+    return f'''  <section class="banner-wrap" aria-label="Featured press">
     <div class="banner">
-{slide_html}
+{slides}
       <div class="stars">
-{star_html}
+{stars}
       </div>
     </div>
     <p class="banner-caption" aria-live="polite"></p>
   </section>
 
   <section class="section">
-    <h2 class="section-title">Announcements</h2>
+    <h2 class="section-title">Recent</h2>
     <div class="press-grid">
 {press}
     </div>
@@ -80,7 +137,7 @@ home = header("Home") + f'''
   <section class="section">
     <h2 class="section-title">Artists</h2>
     <div class="artist-grid">
-{artists}
+{artist_cards(p, "")}
     </div>
   </section>
 
@@ -96,7 +153,68 @@ home = header("Home") + f'''
       <p class="newsletter-thanks">Thanks for joining.</p>
     </div>
   </div>'''
-open("index.html","w").write(page("Good English Records", home))
-for f,n in pages[1:]:
-    label = "Contact Us" if n=="Contact" else n
-    open(f,"w").write(page(f"{label} — Good English Records", header(n)+f'\n\n  <main class="placeholder">{label} — coming soon</main>'))
+
+
+# ---------- Artists ----------
+def artists(p):
+    return f'''  <main class="artists-page">
+    <div class="artist-grid artist-grid-large">
+{artist_cards(p, "")}
+    </div>
+  </main>'''
+
+
+def artist_page(name, slug):
+    def body(p):
+        return f'''  <main class="artist-detail">
+    <div class="artist-hero"><img src="{p}images/artists/{slug}-wide.jpg" alt="{name}"></div>
+    <h1 class="artist-name">{name}</h1>
+    <p class="artist-bio">Bio coming soon.</p>
+    <p class="back-link"><a href="{p}artists.html">&larr; All artists</a></p>
+  </main>'''
+    return body
+
+
+# ---------- Store ----------
+def store(p):
+    items = "\n".join(f'''      <a class="product" href="#" data-category="{cat}">
+        <div class="product-img"></div>
+        <p class="product-name">{n}</p>
+        <p class="product-price">{price}</p>
+      </a>''' for n, price, cat in PRODUCTS)
+    return f'''  <main class="store-page">
+    <nav class="store-filters" aria-label="Filter products">
+      <button class="filter active" data-filter="all">All Products</button>
+      <button class="filter" data-filter="vinyl">Vinyl</button>
+      <button class="filter" data-filter="cd">CDs</button>
+    </nav>
+    <div class="product-grid">
+{items}
+    </div>
+  </main>'''
+
+
+# ---------- Contact ----------
+def contact(p):
+    bio = "\n".join(f"      <p>{b}</p>" for b in BIO)
+    return f'''  <main class="contact-page">
+    <div class="contact-info">
+      <h1>Good English Records</h1>
+{bio}
+      <p class="contact-email"><a href="mailto:{EMAIL}">{EMAIL}</a></p>
+    </div>
+    <form class="contact-form" data-to="{EMAIL}">
+      <label>Name<input type="text" name="name" required></label>
+      <label>Email<input type="email" name="email" required></label>
+      <label>Message<textarea name="message" rows="7" required></textarea></label>
+      <button type="submit">Send</button>
+    </form>
+  </main>'''
+
+
+page("index.html", "Good English Records", "Home", home)
+page("artists.html", "Artists — Good English Records", "Artists", artists)
+for name, slug in ARTISTS:
+    page(f"artists/{slug}.html", f"{name} — Good English Records", "Artists", artist_page(name, slug))
+page("store.html", "Store — Good English Records", "Store", store)
+page("contact.html", "Contact Us — Good English Records", "Contact Us", contact)
