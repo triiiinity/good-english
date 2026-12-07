@@ -157,10 +157,16 @@ def home(p):
 
 # ---------- Artists ----------
 def artists(p):
+    squares = "\n".join(f'      <a href="{p}artists/{slug}.html" data-artist="{slug}"><div class="artist-img" style="background-image: url(\'{p}images/artists/{slug}.jpg\')"></div></a>'
+                        for name, slug in ARTISTS)
+    names = "\n".join(f'      <li><a href="{p}artists/{slug}.html" data-artist="{slug}">{name}</a></li>' for name, slug in ARTISTS)
     return f'''  <main class="artists-page">
-    <div class="artist-grid artist-grid-large">
-{artist_cards(p, "")}
+    <div class="artist-row">
+{squares}
     </div>
+    <ul class="artist-names">
+{names}
+    </ul>
   </main>'''
 
 

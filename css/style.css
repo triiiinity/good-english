@@ -1,12 +1,41 @@
 /* Good English Records — starter styles */
 
+@font-face {
+  font-family: "Jost";
+  src: url("../fonts/jost-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Jost";
+  src: url("../fonts/jost-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Jost";
+  src: url("../fonts/jost-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Jost";
+  src: url("../fonts/jost-latin-800-normal.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 html, body {
   background: #fff;
   color: #000;
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-size: 13px;
+  font-family: "Jost", "Futura", "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
   line-height: 1.4;
   -webkit-font-smoothing: antialiased;
 }
@@ -54,6 +83,7 @@ a { color: inherit; text-decoration: none; }
   display: flex;
   gap: 24px;
   font-size: 12px;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
@@ -126,6 +156,7 @@ a { color: inherit; text-decoration: none; }
   height: 100%;
   display: block;
   overflow: visible;
+  transform: rotate(45deg); /* turns the star into an X */
 }
 
 .star path {
@@ -143,7 +174,8 @@ a { color: inherit; text-decoration: none; }
 .banner-caption {
   height: 48px;
   padding: 16px 28px 0;
-  font-size: 12px;
+  font-size: 13px;
+  font-weight: 500;
   opacity: 0;
   transition: opacity 0.4s ease;
 }
@@ -161,10 +193,10 @@ a { color: inherit; text-decoration: none; }
 .section + .section { padding-top: 40px; }
 
 .section-title {
-  font-size: 12px;
-  font-weight: normal;
+  font-size: 22px;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.04em;
   margin-bottom: 24px;
 }
 
@@ -195,18 +227,16 @@ a { color: inherit; text-decoration: none; }
 .press-date { font-size: 11px; margin-bottom: 4px; }
 
 .press-card h3 {
-  font-size: 13px;
-  font-weight: normal;
+  font-size: 16px;
+  font-weight: 700;
   margin-bottom: 6px;
 }
 
 .press-card:hover h3 { text-decoration: underline; text-underline-offset: 3px; }
 
 .press-summary {
-  font-size: 12px;
+  font-size: 13px;
   text-align: justify;
-  hyphens: auto;
-  -webkit-hyphens: auto;
 }
 
 /* Artists */
@@ -234,7 +264,8 @@ a { color: inherit; text-decoration: none; }
 }
 
 .artist p {
-  font-size: 12px;
+  font-size: 15px;
+  font-weight: 700;
   margin-top: 12px;
   text-align: center;
   transition: transform 0.35s ease;
@@ -271,21 +302,38 @@ a { color: inherit; text-decoration: none; }
 
 /* ---------- Artists page ---------- */
 
-.artists-page { padding: 64px 28px 40px; }
+.artists-page { padding: 56px 28px 40px; }
 
-.artist-grid-large {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 48px 40px;
-  max-width: 1240px;
-  margin: 0 auto;
+.artist-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 24px;
 }
 
-.artist-grid-large .artist { width: calc((100% - 80px) / 3); }
-.artist-grid-large .artist p { font-size: 13px; margin-top: 14px; }
-.artist-grid-large .artist:hover .artist-img { transform: scale(1.05); }
-.artist-grid-large .artist:hover p { transform: translateY(10px) scale(1.1); }
+.artist-row a { display: block; }
+
+.artist-row .artist-img { transition: transform 0.35s ease, opacity 0.35s ease; }
+.artist-row a:hover .artist-img,
+.artist-row a.lit .artist-img { transform: scale(1.04); }
+.artist-row.dim a:not(.lit) .artist-img { opacity: 0.35; }
+
+.artist-names {
+  list-style: none;
+  margin: 72px 0 24px;
+  text-align: center;
+}
+
+.artist-names li + li { margin-top: 6px; }
+
+.artist-names a {
+  font-size: clamp(32px, 5vw, 64px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  transition: opacity 0.25s;
+}
+
+.artist-names.dim a:not(.lit) { opacity: 0.25; }
 
 /* Individual artist page */
 .artist-detail {
@@ -297,10 +345,9 @@ a { color: inherit; text-decoration: none; }
 .artist-hero img { width: 100%; display: block; }
 
 .artist-name {
-  font-size: 15px;
-  font-weight: normal;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 0;
   margin: 28px 0 10px;
 }
 
@@ -324,6 +371,7 @@ a { color: inherit; text-decoration: none; }
   background: none;
   font: inherit;
   font-size: 12px;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   padding: 0 0 4px;
@@ -350,7 +398,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 .product:hover .product-img { opacity: 0.85; }
-.product-name { font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+.product-name { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
 .product-price { font-size: 12px; margin-top: 2px; }
 
 /* ---------- Contact ---------- */
@@ -365,8 +413,8 @@ a { color: inherit; text-decoration: none; }
 }
 
 .contact-info h1 {
-  font-size: 15px;
-  font-weight: normal;
+  font-size: 22px;
+  font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   margin-bottom: 20px;
@@ -390,6 +438,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 .contact-form label {
+  font-weight: 700;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -414,6 +463,7 @@ a { color: inherit; text-decoration: none; }
 .contact-form textarea:focus { box-shadow: inset 0 0 0 1px #000; }
 
 .contact-form button {
+  font-weight: 700;
   align-self: flex-start;
   border: 0;
   background: #000;
@@ -470,8 +520,10 @@ a { color: inherit; text-decoration: none; }
 .newsletter.open .newsletter-box { transform: translateY(0); }
 
 .newsletter-box h2 {
-  font-size: 15px;
-  font-weight: normal;
+  font-size: 18px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
   margin-bottom: 6px;
 }
 
@@ -536,7 +588,7 @@ a { color: inherit; text-decoration: none; }
   .press-grid { grid-template-columns: 1fr; }
   .artist-grid { grid-template-columns: repeat(2, 1fr); }
   .banner-caption { padding: 12px 18px 0; }
-  .artist-grid-large .artist { width: calc((100% - 40px) / 2); }
+  .artist-row { grid-template-columns: repeat(3, 1fr); gap: 12px; }
   .product-grid { grid-template-columns: repeat(2, 1fr); gap: 32px 18px; }
   .contact-page { grid-template-columns: 1fr; gap: 40px; padding: 48px 18px; }
 }

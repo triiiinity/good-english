@@ -80,3 +80,21 @@
     window.location.href = 'mailto:' + form.dataset.to + '?subject=' + subject + '&body=' + body;
   });
 })();
+
+// Artists page: hovering a name or photo highlights the matching pair
+(function () {
+  const row = document.querySelector('.artist-row');
+  const list = document.querySelector('.artist-names');
+  if (!row || !list) return;
+  const all = document.querySelectorAll('.artist-row a, .artist-names a');
+  all.forEach((el) => {
+    el.addEventListener('mouseenter', () => {
+      row.classList.add('dim'); list.classList.add('dim');
+      all.forEach((x) => x.classList.toggle('lit', x.dataset.artist === el.dataset.artist));
+    });
+    el.addEventListener('mouseleave', () => {
+      row.classList.remove('dim'); list.classList.remove('dim');
+      all.forEach((x) => x.classList.remove('lit'));
+    });
+  });
+})();
