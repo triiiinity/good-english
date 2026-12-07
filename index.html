@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Good English Records</title>
+  <link rel="icon" href="images/logo.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <a class="logo" href="index.html"><img src="images/logo.png" alt="Good English Records"></a>
+      <nav class="socials" aria-label="Social media">
+        <a href="https://www.instagram.com/goodenglishrecords" target="_blank" rel="noopener" aria-label="Instagram"><img src="icons/instagram.svg" alt=""></a>
+        <a href="https://www.tiktok.com/@goodenglishrecords" target="_blank" rel="noopener" aria-label="TikTok"><img src="icons/tiktok.svg" alt=""></a>
+        <a href="#" aria-label="Bandcamp"><img src="icons/bandcamp.svg" alt=""></a>
+        <a href="#" aria-label="YouTube"><img src="icons/youtube.svg" alt=""></a>
+      </nav>
+    </div>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="artists.html">Artists</a>
+      <a href="store.html">Store</a>
+      <a href="contact.html">Contact Us</a>
+    </nav>
+  </header>
+
+  <section class="banner" aria-label="Artist photos">
+    <img class="slide active" src="images/artists-1.jpg" alt="">
+    <img class="slide" src="images/artists-2.jpg" alt="">
+    <img class="slide" src="images/artists-3.jpg" alt="">
+  </section>
+
+  <div class="newsletter" id="newsletter" role="dialog" aria-modal="true" aria-labelledby="newsletter-title">
+    <div class="newsletter-box">
+      <button class="newsletter-close" aria-label="Close">&times;</button>
+      <h2 id="newsletter-title">Join our newsletter</h2>
+      <p>New releases, shows and news from Good English Records.</p>
+      <form>
+        <input type="email" placeholder="Email address" required>
+        <button type="submit">Join</button>
+      </form>
+      <p class="newsletter-thanks">Thanks for joining.</p>
+    </div>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>
