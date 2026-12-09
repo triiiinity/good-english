@@ -1,11 +1,10 @@
 // Photo galleries: crossfade with X-marker navigation.
-// Home banner: caption shows on hover. News page: caption always shown.
+// Home banner: caption shows on hover. News page: each slide has its own caption.
 document.querySelectorAll('.banner, .news-gallery').forEach(function (root) {
   const slides = root.querySelectorAll('.slide');
   const stars = root.querySelectorAll('.star');
-  const caption = root.classList.contains('banner')
-    ? document.querySelector('.banner-caption')
-    : root.querySelector('.news-caption');
+  // News page captions sit inside each slide, so only the banner needs this
+  const caption = root.classList.contains('banner') ? document.querySelector('.banner-caption') : null;
   if (!slides.length) return;
   const INTERVAL = 6000; // time each photo stays up (ms)
   let i = 0, timer = null, hovering = false;

@@ -21,25 +21,36 @@
     <nav class="site-nav" aria-label="Main">
       <a href="index.html">Home</a>
       <a href="artists.html">Artists</a>
-      <a href="store.html">Store</a>
       <a href="news.html" aria-current="page">News</a>
+      <a href="store.html">Store</a>
       <a href="contact.html">Contact</a>
     </nav>
   </header>
 
   <main class="news-page">
     <section class="news-gallery" aria-label="Featured announcements">
-      <div class="news-frame">
-        <a class="slide active" href="#" data-caption="Announcement title 1 — bloodsports"><img src="images/artists-1.jpg" alt="Announcement title 1"></a>
-        <a class="slide" href="#" data-caption="Announcement title 2 — Family Vision"><img src="images/artists-2.jpg" alt="Announcement title 2"></a>
-        <a class="slide" href="#" data-caption="Announcement title 3 — Victoryland"><img src="images/artists-3.jpg" alt="Announcement title 3"></a>
+      <div class="news-side">
+        <h1 class="news-title">News</h1>
+        <div class="news-picks">
+          <button class="star news-pick active" aria-label="Show Or Best Offer announce new album It Will Appear">
+            <img src="images/artists-1.jpg" alt="">
+            <span class="news-x"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 C53 36 64 47 96 50 C64 53 53 64 50 96 C47 64 36 53 4 50 C36 47 47 36 50 4 Z"/></svg></span>
+          </button>
+          <button class="star news-pick" aria-label="Show Announcement title 2">
+            <img src="images/artists-2.jpg" alt="">
+            <span class="news-x"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 C53 36 64 47 96 50 C64 53 53 64 50 96 C47 64 36 53 4 50 C36 47 47 36 50 4 Z"/></svg></span>
+          </button>
+          <button class="star news-pick" aria-label="Show Announcement title 3">
+            <img src="images/artists-3.jpg" alt="">
+            <span class="news-x"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 C53 36 64 47 96 50 C64 53 53 64 50 96 C47 64 36 53 4 50 C36 47 47 36 50 4 Z"/></svg></span>
+          </button>
+        </div>
       </div>
-      <div class="news-bar">
-        <p class="news-caption" aria-live="polite"></p>
-        <div class="stars">
-        <button class="star active" aria-label="Show announcement 1"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 C53 36 64 47 96 50 C64 53 53 64 50 96 C47 64 36 53 4 50 C36 47 47 36 50 4 Z"/></svg></button>
-        <button class="star" aria-label="Show announcement 2"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 C53 36 64 47 96 50 C64 53 53 64 50 96 C47 64 36 53 4 50 C36 47 47 36 50 4 Z"/></svg></button>
-        <button class="star" aria-label="Show announcement 3"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 C53 36 64 47 96 50 C64 53 53 64 50 96 C47 64 36 53 4 50 C36 47 47 36 50 4 Z"/></svg></button>
+      <div class="news-main">
+        <div class="news-frame">
+          <a class="slide active" href="news/or-best-offer-it-will-appear.html"><img src="images/artists-1.jpg" alt=""><span class="news-caption">Or Best Offer announce new album It Will Appear — Or Best Offer</span></a>
+          <a class="slide" href="#"><img src="images/artists-2.jpg" alt=""><span class="news-caption">Announcement title 2 — Family Vision</span></a>
+          <a class="slide" href="#"><img src="images/artists-3.jpg" alt=""><span class="news-caption">Announcement title 3 — Victoryland</span></a>
         </div>
       </div>
     </section>
@@ -48,12 +59,12 @@
       <h2 class="section-title">All News</h2>
       <ul class="news-list">
       <li>
-        <a class="news-item" href="#">
+        <a class="news-item" href="news/or-best-offer-it-will-appear.html">
           <div class="news-img"><img src="images/artists-1.jpg" alt=""></div>
           <div class="news-text">
-            <h3>Announcement title 1</h3>
-            <p class="news-meta"><span>December 5, 2026</span><span>bloodsports</span></p>
-            <p class="news-summary">A one- or two-sentence summary of the announcement goes here, giving readers the gist before they click through.</p>
+            <h3>Or Best Offer announce new album It Will Appear</h3>
+            <p class="news-meta"><span>December 5, 2026</span><span>Or Best Offer</span></p>
+            <p class="news-summary">Brooklyn duo Or Best Offer return with It Will Appear, the follow-up to 2024’s Center. Recorded across friends’ studios around New York, it’s their richest, weirdest and most hopeful record yet.</p>
           </div>
         </a>
       </li>

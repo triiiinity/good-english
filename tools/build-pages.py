@@ -1,9 +1,10 @@
 """Builds every HTML page from shared pieces (header, footer, data).
 Run from the repo root:  python3 tools/build-pages.py
 """
+import html
 import os
 
-NAV = [("index.html", "Home"), ("artists.html", "Artists"), ("store.html", "Store"), ("news.html", "News"), ("contact.html", "Contact")]
+NAV = [("index.html", "Home"), ("artists.html", "Artists"), ("news.html", "News"), ("store.html", "Store"), ("contact.html", "Contact")]
 
 ARTISTS = [  # (name as written, slug)
     ("bloodsports", "bloodsports"),
@@ -21,8 +22,12 @@ SLIDES = [  # (image, hover caption, press release link)
 
 NEWS = [  # newest first. (image, date, title, artist, summary, link)
     # The first 3 also show in the News page gallery and the home page "Recent" row.
-    ("images/artists-1.jpg", "December 5, 2026", "Announcement title 1", "bloodsports",
-     "A one- or two-sentence summary of the announcement goes here, giving readers the gist before they click through.", "#"),
+    # A link of "news/<slug>.html" builds a full announcement page from tools/news/<slug>.txt
+    # (one paragraph per blank-line-separated block). Use "#" for no page yet.
+    ("images/artists-1.jpg", "December 5, 2026", "Or Best Offer announce new album It Will Appear", "Or Best Offer",
+     "Brooklyn duo Or Best Offer return with It Will Appear, the follow-up to 2024’s Center. "
+     "Recorded across friends’ studios around New York, it’s their richest, weirdest and most hopeful record yet.",
+     "news/or-best-offer-it-will-appear.html"),
     ("images/artists-2.jpg", "November 21, 2026", "Announcement title 2", "Family Vision",
      "A one- or two-sentence summary of the announcement goes here, giving readers the gist before they click through.", "#"),
     ("images/artists-3.jpg", "November 7, 2026", "Announcement title 3", "Victoryland",
@@ -34,6 +39,13 @@ NEWS = [  # newest first. (image, date, title, artist, summary, link)
     ("images/artists/bloodsports-wide.jpg", "September 26, 2026", "Announcement title 6", "bloodsports",
      "A one- or two-sentence summary of the announcement goes here, giving readers the gist before they click through.", "#"),
 ]
+# Images shown side by side in the middle of an announcement page: slug -> [(image, alt text)]
+NEWS_IMAGES = {
+    "or-best-offer-it-will-appear": [
+        ("images/news/or-best-offer-it-will-appear-artwork.jpg", "It Will Appear album artwork"),
+        ("images/news/or-best-offer-it-will-appear-cd.jpg", "It Will Appear CD packaging"),
+    ],
+}
 NEWS_GALLERY = 3  # how many of the newest announcements rotate in the News page gallery
 
 PRODUCTS = [  # (name, price, category: "vinyl" or "cd")
@@ -56,6 +68,10 @@ EMAIL = "team@goodenglishrecords.com"
 
 STAR = ('<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 C53 36 64 47 96 50 C64 53 53 64 50 96 '
         'C47 64 36 53 4 50 C36 47 47 36 50 4 Z"/></svg>')
+
+
+def href(p, link):
+    return link if link == "#" or link.startswith("http") else p + link
 
 
 def socials(p):
@@ -147,7 +163,7 @@ def home(p):
                        for i, (s, c, l) in enumerate(SLIDES))
     stars = "\n".join(f'      <button class="star{" active" if i == 0 else ""}" aria-label="Show photo {i + 1}">{STAR}</button>'
                       for i in range(len(SLIDES)))
-    press = "\n".join(f'''      <a class="press-card" href="{l}">
+    press = "\n".join(f'''      <a class="press-card" href="{href(p, l)}">
         <div class="press-img"><img src="{img}" alt=""></div>
         <p class="press-date">{d}</p>
         <h3>{t}</h3>
@@ -205,12 +221,14 @@ def home(p):
 # ---------- News ----------
 def news(p):
     feat = NEWS[:NEWS_GALLERY]
-    slides = "\n".join(f'        <a class="slide{" active" if i == 0 else ""}" href="{l}" data-caption="{t} — {a}"><img src="{p}{img}" alt="{t}"></a>'
+    slides = "\n".join(f'          <a class="slide{" active" if i == 0 else ""}" href="{href(p, l)}"><img src="{p}{img}" alt=""><span class="news-caption">{t} — {a}</span></a>'
                         for i, (img, d, t, a, sm, l) in enumerate(feat))
-    stars = "\n".join(f'        <button class="star{" active" if i == 0 else ""}" aria-label="Show announcement {i + 1}">{STAR}</button>'
-                       for i in range(len(feat)))
+    picks = "\n".join(f'''          <button class="star news-pick{" active" if i == 0 else ""}" aria-label="Show {t}">
+            <img src="{p}{img}" alt="">
+            <span class="news-x">{STAR}</span>
+          </button>''' for i, (img, d, t, a, sm, l) in enumerate(feat))
     items = "\n".join(f'''      <li>
-        <a class="news-item" href="{l}">
+        <a class="news-item" href="{href(p, l)}">
           <div class="news-img"><img src="{p}{img}" alt=""></div>
           <div class="news-text">
             <h3>{t}</h3>
@@ -221,13 +239,15 @@ def news(p):
       </li>''' for img, d, t, a, sm, l in NEWS)
     return f'''  <main class="news-page">
     <section class="news-gallery" aria-label="Featured announcements">
-      <div class="news-frame">
-{slides}
+      <div class="news-side">
+        <h1 class="news-title">News</h1>
+        <div class="news-picks">
+{picks}
+        </div>
       </div>
-      <div class="news-bar">
-        <p class="news-caption" aria-live="polite"></p>
-        <div class="stars">
-{stars}
+      <div class="news-main">
+        <div class="news-frame">
+{slides}
         </div>
       </div>
     </section>
@@ -239,6 +259,34 @@ def news(p):
       </ul>
     </section>
   </main>'''
+
+
+def news_article(img, date, title, artist, summary, slug):
+    paras = [b.strip() for b in open(f"tools/news/{slug}.txt").read().split("\n\n") if b.strip()]
+    pics = NEWS_IMAGES.get(slug, [])
+
+    def body(p):
+        out = []
+        middle = len(paras) // 2
+        for n, text in enumerate(paras):
+            cls = ' class="article-riyl"' if text.upper().startswith("RIYL") else ""
+            out.append(f"      <p{cls}>{html.escape(text, quote=False)}</p>")
+            if pics and n == middle - 1:
+                figs = "\n".join(f'        <img src="{p}{src}" alt="{html.escape(alt)}">' for src, alt in pics)
+                out.append(f'      <figure class="article-pair">\n{figs}\n      </figure>')
+        text = "\n".join(out)
+        return f'''  <main class="article">
+    <div class="article-hero"><img src="{p}{img}" alt=""></div>
+    <header class="article-head">
+      <p class="news-meta"><span>{date}</span><span>{artist}</span></p>
+      <h1>{title}</h1>
+    </header>
+    <div class="article-body">
+{text}
+    </div>
+    <p class="back-link"><a href="{p}news.html">&larr; All news</a></p>
+  </main>'''
+    return body
 
 
 # ---------- Artists ----------
@@ -348,4 +396,8 @@ for name, slug in ARTISTS:
     page(f"artists/{slug}.html", f"{name} — Good English Records", "Artists", artist_page(name, slug))
 page("store.html", "Store — Good English Records", "Store", store)
 page("news.html", "News — Good English Records", "News", news)
+for img, date, title, artist, summary, link in NEWS:
+    if link.startswith("news/"):
+        slug = link[len("news/"):-len(".html")]
+        page(link, f"{title} — Good English Records", "News", news_article(img, date, title, artist, summary, slug))
 page("contact.html", "Contact — Good English Records", "Contact", contact)
