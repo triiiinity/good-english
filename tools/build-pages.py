@@ -105,6 +105,13 @@ def artist_cards(p, cls):
       </a>''' for name, slug in ARTISTS)
 
 
+def release_cards(p):
+    return "\n".join(f'''      <a class="artist release" href="{p}store.html?filter={cat}">
+        <div class="artist-img"></div>
+        <p>{n}<span class="release-price">{price}</span></p>
+      </a>''' for n, price, cat in PRODUCTS)
+
+
 def signup(extra_class=""):
     return f'''<div class="signup {extra_class}">
       <h2 class="signup-title">Join the Newsletter</h2>
@@ -148,8 +155,15 @@ def home(p):
 
   <section class="section section-dark">
     <h2 class="section-title">Artists</h2>
-    <div class="artist-grid">
+    <div class="tile-row">
 {artist_cards(p, "")}
+    </div>
+  </section>
+
+  <section class="section section-releases">
+    <h2 class="section-title">New Releases</h2>
+    <div class="tile-row">
+{release_cards(p)}
     </div>
   </section>
 
@@ -265,12 +279,6 @@ def contact(p):
       <p class="contact-email"><a href="mailto:{EMAIL}">{EMAIL}</a></p>
       {signup("signup-left")}
     </div>
-    <form class="contact-form" data-to="{EMAIL}">
-      <label>Name<input type="text" name="name" required></label>
-      <label>Email<input type="email" name="email" required></label>
-      <label>Message<textarea name="message" rows="7" required></textarea></label>
-      <button type="submit">Send</button>
-    </form>
   </main>'''
 
 

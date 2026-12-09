@@ -73,19 +73,6 @@
   if (match) apply(match);
 })();
 
-// Contact form: opens the visitor's email app with the message filled in
-(function () {
-  const form = document.querySelector('.contact-form');
-  if (!form) return;
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const d = new FormData(form);
-    const subject = encodeURIComponent('Message from ' + d.get('name'));
-    const body = encodeURIComponent(d.get('message') + '\n\n— ' + d.get('name') + ' (' + d.get('email') + ')');
-    window.location.href = 'mailto:' + form.dataset.to + '?subject=' + subject + '&body=' + body;
-  });
-})();
-
 // Artists page: hovering a name or photo highlights the matching pair
 (function () {
   const row = document.querySelector('.artist-row');
