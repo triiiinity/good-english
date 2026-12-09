@@ -116,7 +116,7 @@ def page(path, title, cur, body):
   <link rel="icon" href="{p}images/logo.png">
   <link rel="stylesheet" href="{p}css/style.css">
 </head>
-<body>
+<body class="page-{cur.lower()}">
 {header(cur, p)}
 
 {body(p)}
