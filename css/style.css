@@ -721,7 +721,7 @@ a { color: inherit; text-decoration: none; }
    the current photo (whole, uncropped) on the right. Lines up with the list below. */
 .news-gallery {
   display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
+  grid-template-columns: max-content minmax(0, 1fr); /* left column is as wide as the NEWS title */
   gap: 36px;
   align-items: start;
 }
@@ -739,6 +739,7 @@ a { color: inherit; text-decoration: none; }
 .news-picks {
   display: flex;
   flex-direction: column;
+  align-items: flex-end; /* thumbnails line up with the right edge of NEWS */
   gap: 12px;
 }
 
@@ -756,8 +757,8 @@ a { color: inherit; text-decoration: none; }
 }
 
 .news-pick img {
-  width: 64px;
-  height: 64px;
+  width: 102px;  /* 4 of these stack to about the photo's height */
+  height: 102px;
   object-fit: cover;
   display: block;
   opacity: 0.45;
@@ -773,17 +774,12 @@ a { color: inherit; text-decoration: none; }
 .news-pick:hover path { fill: rgba(0, 0, 0, 0.3); }
 .news-pick.active path { fill: #000; }
 
-.news-frame {
-  position: relative;
-  height: min(66vh, 600px);
-}
+.news-frame { display: grid; }
 
+/* every slide sits in the same cell; the frame is as tall as the tallest */
 .news-frame .slide {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  grid-area: 1 / 1;
+  display: block;
   opacity: 0;
   pointer-events: none;
   transition: opacity 1.6s ease-in-out;
@@ -791,19 +787,21 @@ a { color: inherit; text-decoration: none; }
 
 .news-frame .slide.active { opacity: 1; pointer-events: auto; }
 
+/* full width of the column, so its right edge meets the end of the line below */
 .news-frame .slide img {
-  max-width: 100%;
-  max-height: calc(100% - 44px); /* leaves room for the caption under it */
-  min-height: 0;
-  object-fit: contain;
+  width: 100%;
+  aspect-ratio: 3 / 2;  /* every slide the same size; 3:2 photos show whole */
+  object-fit: cover;
   display: block;
 }
 
-.news-caption { font-size: 14px; font-weight: 500; margin-top: 14px; }
+.news-frame .news-caption { display: block; }
+
+.news-caption { font-size: 14px; font-weight: 500; margin-top: 12px; }
 .news-frame .slide:hover .news-caption { text-decoration: underline; text-underline-offset: 3px; }
 
 /* List of every announcement */
-.news-all { margin-top: 72px; }
+.news-all { margin-top: 40px; }
 
 .news-list { list-style: none; border-top: 1px solid #000; }
 .news-list li { border-bottom: 1px solid #000; }
@@ -856,7 +854,8 @@ a { color: inherit; text-decoration: none; }
   padding: 48px 28px 72px;
 }
 
-.article-hero { aspect-ratio: 16 / 9; overflow: hidden; background: #eee; }
+/* same width as the pair of images in the text; short enough that the title shows */
+.article-hero { max-width: 960px; margin: 0 auto; aspect-ratio: 2.2 / 1; overflow: hidden; background: #eee; }
 .article-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 .article-head { max-width: 720px; margin: 36px auto 32px; }
@@ -869,8 +868,8 @@ a { color: inherit; text-decoration: none; }
 }
 
 .article-body { max-width: 720px; margin: 0 auto; }
-.article-body p { font-size: 16px; line-height: 1.65; margin-bottom: 20px; }
-.article-body .article-riyl { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; margin-top: 32px; }
+.article-body p { font-size: 16px; line-height: 1.65; margin-bottom: 20px; text-align: justify; }
+.article-body .article-riyl { text-align: left; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; margin-top: 32px; }
 
 /* Two images side by side, wider than the text */
 .article-pair {
@@ -1005,12 +1004,14 @@ a { color: inherit; text-decoration: none; }
   .product-grid { grid-template-columns: repeat(2, 1fr); gap: 32px 18px; }
   .contact-page { padding: 48px 18px; }
   .news-page { padding: 32px 18px 48px; }
-  .news-frame { height: auto; aspect-ratio: 1 / 1; }
   .news-gallery { grid-template-columns: 1fr; gap: 20px; }
   .news-title { margin-bottom: 0; }
   .news-side { display: contents; }
   .news-picks { flex-direction: row; order: 3; gap: 14px; }
+  .news-picks { align-items: center; }
+  .news-pick { gap: 8px; }
   .news-pick img { width: 52px; height: 52px; }
+  .news-all { margin-top: 32px; }
   .article { padding: 28px 18px 48px; }
   .article-pair { grid-template-columns: 1fr; margin: 32px 0; }
   .news-item { grid-template-columns: 1fr; gap: 14px; padding: 22px 0; }

@@ -24,9 +24,8 @@ NEWS = [  # newest first. (image, date, title, artist, summary, link)
     # The first 3 also show in the News page gallery and the home page "Recent" row.
     # A link of "news/<slug>.html" builds a full announcement page from tools/news/<slug>.txt
     # (one paragraph per blank-line-separated block). Use "#" for no page yet.
-    ("images/artists-1.jpg", "December 5, 2026", "Or Best Offer announce new album It Will Appear", "Or Best Offer",
-     "Brooklyn duo Or Best Offer return with It Will Appear, the follow-up to 2024’s Center. "
-     "Recorded across friends’ studios around New York, it’s their richest, weirdest and most hopeful record yet.",
+    ("images/artists-1.jpg", "December 5, 2026", "Or Best Offer release new album It Will Appear", "Or Best Offer",
+     "Brooklyn duo Or Best Offer return with It Will Appear.",
      "news/or-best-offer-it-will-appear.html"),
     ("images/artists-2.jpg", "November 21, 2026", "Announcement title 2", "Family Vision",
      "A one- or two-sentence summary of the announcement goes here, giving readers the gist before they click through.", "#"),
@@ -46,7 +45,7 @@ NEWS_IMAGES = {
         ("images/news/or-best-offer-it-will-appear-cd.jpg", "It Will Appear CD packaging"),
     ],
 }
-NEWS_GALLERY = 3  # how many of the newest announcements rotate in the News page gallery
+NEWS_GALLERY = 4  # how many of the newest announcements rotate in the News page gallery
 
 PRODUCTS = [  # (name, price, category: "vinyl" or "cd")
     ("Product name 1", "$00.00", "vinyl"),
@@ -224,8 +223,8 @@ def news(p):
     slides = "\n".join(f'          <a class="slide{" active" if i == 0 else ""}" href="{href(p, l)}"><img src="{p}{img}" alt=""><span class="news-caption">{t} — {a}</span></a>'
                         for i, (img, d, t, a, sm, l) in enumerate(feat))
     picks = "\n".join(f'''          <button class="star news-pick{" active" if i == 0 else ""}" aria-label="Show {t}">
-            <img src="{p}{img}" alt="">
             <span class="news-x">{STAR}</span>
+            <img src="{p}{img}" alt="">
           </button>''' for i, (img, d, t, a, sm, l) in enumerate(feat))
     items = "\n".join(f'''      <li>
         <a class="news-item" href="{href(p, l)}">
