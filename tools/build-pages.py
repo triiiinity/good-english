@@ -47,15 +47,16 @@ NEWS_IMAGES = {
 }
 NEWS_GALLERY = 4  # how many of the newest announcements rotate in the News page gallery
 
-PRODUCTS = [  # (name, price, category: "vinyl" or "cd")
-    ("Product name 1", "$00.00", "vinyl"),
-    ("Product name 2", "$00.00", "vinyl"),
-    ("Product name 3", "$00.00", "cd"),
-    ("Product name 4", "$00.00", "vinyl"),
-    ("Product name 5", "$00.00", "cd"),
-    ("Product name 6", "$00.00", "vinyl"),
-    ("Product name 7", "$00.00", "cd"),
+PRODUCTS = [  # (name, artist, price, category "vinyl" or "cd", image or "", Big Cartel link or "#")
+    ("Product name 1", "Artist name", "$00.00", "vinyl", "", "#"),
+    ("Product name 2", "Artist name", "$00.00", "vinyl", "", "#"),
+    ("Product name 3", "Artist name", "$00.00", "cd", "", "#"),
+    ("Product name 4", "Artist name", "$00.00", "vinyl", "", "#"),
+    ("Product name 5", "Artist name", "$00.00", "cd", "", "#"),
+    ("Product name 6", "Artist name", "$00.00", "vinyl", "", "#"),
+    ("Product name 7", "Artist name", "$00.00", "cd", "", "#"),
 ]
+FORMAT = {"vinyl": "Vinyl", "cd": "CD"}
 
 BIO = [
     "Good English Records is an independent record label based in New York City and Nashville. "
@@ -137,11 +138,38 @@ def artist_cards(p, cls):
       </a>''' for name, slug in ARTISTS)
 
 
+def product_data(p, n, artist, price, cat, img, link):
+    """Data the product pop-up reads when a product is clicked."""
+    src = f"{p}{img}" if img else ""
+    return (f'data-product data-name="{html.escape(n)}" data-artist="{html.escape(artist)}" data-price="{price}" '
+            f'data-format="{FORMAT.get(cat, cat)}" data-img="{src}" data-buy="{link}"')
+
+
+def img_style(p, img):
+    return f' style="background-image: url(\'{p}{img}\')"' if img else ""
+
+
 def release_cards(p):
-    return "\n".join(f'''      <a class="artist release" href="{p}store.html?filter={cat}">
-        <div class="artist-img"></div>
+    return "\n".join(f'''      <a class="artist release" href="{link}" {product_data(p, n, artist, price, cat, img, link)}>
+        <div class="artist-img"{img_style(p, img)}></div>
         <p>{n}<span class="release-price">{price}</span></p>
-      </a>''' for n, price, cat in PRODUCTS)
+      </a>''' for n, artist, price, cat, img, link in PRODUCTS)
+
+
+PRODUCT_POP = '''  <div class="product-pop" id="product-pop" role="dialog" aria-modal="true" aria-labelledby="pop-name" hidden>
+    <div class="product-pop-box">
+      <button class="product-pop-close" aria-label="Close">&times;</button>
+      <div class="product-pop-img"></div>
+      <div class="product-pop-info">
+        <p class="product-pop-format"></p>
+        <h2 id="pop-name" class="product-pop-name"></h2>
+        <p class="product-pop-artist"></p>
+        <p class="product-pop-price"></p>
+        <a class="product-pop-buy" href="#" target="_blank" rel="noopener">Buy on Big Cartel</a>
+      </div>
+    </div>
+  </div>'''
+
 
 
 def signup(extra_class=""):
@@ -202,6 +230,8 @@ def home(p):
   <section class="section section-signup">
     {signup()}
   </section>
+
+{PRODUCT_POP}
 
   <div class="newsletter" id="newsletter" role="dialog" aria-modal="true" aria-labelledby="newsletter-title">
     <div class="newsletter-box">
@@ -358,11 +388,11 @@ def artist_page(name, slug):
 
 # ---------- Store ----------
 def store(p):
-    items = "\n".join(f'''      <a class="product" href="#" data-category="{cat}">
-        <div class="product-img"></div>
+    items = "\n".join(f'''      <a class="product" href="{link}" data-category="{cat}" {product_data(p, n, artist, price, cat, img, link)}>
+        <div class="product-img"{img_style(p, img)}></div>
         <p class="product-name">{n}</p>
         <p class="product-price">{price}</p>
-      </a>''' for n, price, cat in PRODUCTS)
+      </a>''' for n, artist, price, cat, img, link in PRODUCTS)
     return f'''  <main class="store-page">
     <div class="store-logo"><img src="{p}images/logo.png" alt="Good English Records"></div>
     <nav class="store-filters" aria-label="Filter products">
@@ -373,7 +403,9 @@ def store(p):
     <div class="product-grid">
 {items}
     </div>
-  </main>'''
+  </main>
+
+{PRODUCT_POP}'''
 
 
 # ---------- Contact ----------

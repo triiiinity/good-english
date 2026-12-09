@@ -57,6 +57,40 @@ document.querySelectorAll('.banner, .news-gallery').forEach(function (root) {
   });
 })();
 
+// Product pop-up: clicking a product on the home page or Store shows it here
+(function () {
+  const pop = document.getElementById('product-pop');
+  if (!pop) return;
+  const $ = (sel) => pop.querySelector(sel);
+  let lastFocus = null;
+
+  const open = (el) => {
+    const d = el.dataset;
+    $('.product-pop-img').style.backgroundImage = d.img ? 'url("' + d.img + '")' : '';
+    $('.product-pop-format').textContent = d.format || '';
+    $('.product-pop-name').textContent = d.name || '';
+    $('.product-pop-artist').textContent = d.artist || '';
+    $('.product-pop-price').textContent = d.price || '';
+    $('.product-pop-buy').href = d.buy || '#';
+    lastFocus = el;
+    pop.hidden = false;
+    $('.product-pop-close').focus();
+  };
+  const close = () => {
+    pop.hidden = true;
+    if (lastFocus) lastFocus.focus();
+  };
+
+  document.querySelectorAll('[data-product]').forEach((el) => {
+    el.addEventListener('click', (e) => { e.preventDefault(); open(el); });
+  });
+  $('.product-pop-close').addEventListener('click', close);
+  // Until a product has its Big Cartel link, the button does nothing
+  $('.product-pop-buy').addEventListener('click', (e) => { if ($('.product-pop-buy').getAttribute('href') === '#') e.preventDefault(); });
+  pop.addEventListener('click', (e) => { if (e.target === pop) close(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pop.hidden) close(); });
+})();
+
 // Store filters: All Products / Vinyl / CDs
 (function () {
   const filters = document.querySelectorAll('.store-filters .filter');

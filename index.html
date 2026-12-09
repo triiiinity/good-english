@@ -94,31 +94,31 @@
   <section class="section section-releases">
     <h2 class="section-title">New Releases</h2>
     <div class="tile-row">
-      <a class="artist release" href="store.html?filter=vinyl">
+      <a class="artist release" href="#" data-product data-name="Product name 1" data-artist="Artist name" data-price="$00.00" data-format="Vinyl" data-img="" data-buy="#">
         <div class="artist-img"></div>
         <p>Product name 1<span class="release-price">$00.00</span></p>
       </a>
-      <a class="artist release" href="store.html?filter=vinyl">
+      <a class="artist release" href="#" data-product data-name="Product name 2" data-artist="Artist name" data-price="$00.00" data-format="Vinyl" data-img="" data-buy="#">
         <div class="artist-img"></div>
         <p>Product name 2<span class="release-price">$00.00</span></p>
       </a>
-      <a class="artist release" href="store.html?filter=cd">
+      <a class="artist release" href="#" data-product data-name="Product name 3" data-artist="Artist name" data-price="$00.00" data-format="CD" data-img="" data-buy="#">
         <div class="artist-img"></div>
         <p>Product name 3<span class="release-price">$00.00</span></p>
       </a>
-      <a class="artist release" href="store.html?filter=vinyl">
+      <a class="artist release" href="#" data-product data-name="Product name 4" data-artist="Artist name" data-price="$00.00" data-format="Vinyl" data-img="" data-buy="#">
         <div class="artist-img"></div>
         <p>Product name 4<span class="release-price">$00.00</span></p>
       </a>
-      <a class="artist release" href="store.html?filter=cd">
+      <a class="artist release" href="#" data-product data-name="Product name 5" data-artist="Artist name" data-price="$00.00" data-format="CD" data-img="" data-buy="#">
         <div class="artist-img"></div>
         <p>Product name 5<span class="release-price">$00.00</span></p>
       </a>
-      <a class="artist release" href="store.html?filter=vinyl">
+      <a class="artist release" href="#" data-product data-name="Product name 6" data-artist="Artist name" data-price="$00.00" data-format="Vinyl" data-img="" data-buy="#">
         <div class="artist-img"></div>
         <p>Product name 6<span class="release-price">$00.00</span></p>
       </a>
-      <a class="artist release" href="store.html?filter=cd">
+      <a class="artist release" href="#" data-product data-name="Product name 7" data-artist="Artist name" data-price="$00.00" data-format="CD" data-img="" data-buy="#">
         <div class="artist-img"></div>
         <p>Product name 7<span class="release-price">$00.00</span></p>
       </a>
@@ -136,6 +136,20 @@
       <p class="signup-thanks">Thanks for signing up.</p>
     </div>
   </section>
+
+  <div class="product-pop" id="product-pop" role="dialog" aria-modal="true" aria-labelledby="pop-name" hidden>
+    <div class="product-pop-box">
+      <button class="product-pop-close" aria-label="Close">&times;</button>
+      <div class="product-pop-img"></div>
+      <div class="product-pop-info">
+        <p class="product-pop-format"></p>
+        <h2 id="pop-name" class="product-pop-name"></h2>
+        <p class="product-pop-artist"></p>
+        <p class="product-pop-price"></p>
+        <a class="product-pop-buy" href="#" target="_blank" rel="noopener">Buy on Big Cartel</a>
+      </div>
+    </div>
+  </div>
 
   <div class="newsletter" id="newsletter" role="dialog" aria-modal="true" aria-labelledby="newsletter-title">
     <div class="newsletter-box">
