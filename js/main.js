@@ -1,10 +1,12 @@
-// Banner gallery: hazy crossfade, star navigation, caption on hover
-(function () {
-  const banner = document.querySelector('.banner');
-  if (!banner) return;
-  const slides = banner.querySelectorAll('.slide');
-  const stars = banner.querySelectorAll('.star');
-  const caption = document.querySelector('.banner-caption');
+// Photo galleries: crossfade with X-marker navigation.
+// Home banner: caption shows on hover. News page: caption always shown.
+document.querySelectorAll('.banner, .news-gallery').forEach(function (root) {
+  const slides = root.querySelectorAll('.slide');
+  const stars = root.querySelectorAll('.star');
+  const caption = root.classList.contains('banner')
+    ? document.querySelector('.banner-caption')
+    : root.querySelector('.news-caption');
+  if (!slides.length) return;
   const INTERVAL = 6000; // time each photo stays up (ms)
   let i = 0, timer = null, hovering = false;
 
@@ -14,19 +16,19 @@
     i = n;
     slides[i].classList.add('active');
     stars[i] && stars[i].classList.add('active');
-    caption.textContent = slides[i].dataset.caption || '';
+    if (caption) caption.textContent = slides[i].dataset.caption || '';
   };
-  const start = () => { stop(); if (slides.length > 1) timer = setInterval(() => show((i + 1) % slides.length), INTERVAL); };
   const stop = () => { clearInterval(timer); timer = null; };
+  const start = () => { stop(); if (slides.length > 1) timer = setInterval(() => show((i + 1) % slides.length), INTERVAL); };
 
   stars.forEach((star, n) => star.addEventListener('click', () => { show(n); if (!hovering) start(); }));
 
-  banner.addEventListener('mouseenter', () => { hovering = true; stop(); caption.classList.add('show'); });
-  banner.addEventListener('mouseleave', () => { hovering = false; start(); caption.classList.remove('show'); });
+  root.addEventListener('mouseenter', () => { hovering = true; stop(); if (root.classList.contains('banner') && caption) caption.classList.add('show'); });
+  root.addEventListener('mouseleave', () => { hovering = false; start(); if (root.classList.contains('banner') && caption) caption.classList.remove('show'); });
 
-  caption.textContent = slides[0].dataset.caption || '';
+  if (caption) caption.textContent = slides[0].dataset.caption || '';
   start();
-})();
+});
 
 // Newsletter pop-up (home page only). Shows once per visit, after a short delay.
 (function () {
@@ -71,19 +73,6 @@
   const wanted = new URLSearchParams(location.search).get('filter');
   const match = wanted && document.querySelector('.filter[data-filter="' + wanted + '"]');
   if (match) apply(match);
-})();
-
-// Contact form: opens the visitor's email app with the message filled in
-(function () {
-  const form = document.querySelector('.contact-form');
-  if (!form) return;
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const d = new FormData(form);
-    const subject = encodeURIComponent('Message from ' + d.get('name'));
-    const body = encodeURIComponent(d.get('message') + '\n\n— ' + d.get('name') + ' (' + d.get('email') + ')');
-    window.location.href = 'mailto:' + form.dataset.to + '?subject=' + subject + '&body=' + body;
-  });
 })();
 
 // Artists page: hovering a name or photo highlights the matching pair

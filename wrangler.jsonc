@@ -1,0 +1,10 @@
+// Cloudflare Workers config: serves this folder as a static site.
+// "previews" lets Cloudflare build preview links for pull requests.
+{
+  "name": "good-english",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "."
+  },
+  "previews": {}
+}

@@ -3,7 +3,7 @@ Run from the repo root:  python3 tools/build-pages.py
 """
 import os
 
-NAV = [("index.html", "Home"), ("artists.html", "Artists"), ("store.html", "Store"), ("contact.html", "Contact")]
+NAV = [("index.html", "Home"), ("artists.html", "Artists"), ("store.html", "Store"), ("news.html", "News"), ("contact.html", "Contact")]
 
 ARTISTS = [  # (name as written, slug)
     ("bloodsports", "bloodsports"),
@@ -18,6 +18,23 @@ SLIDES = [  # (image, hover caption, press release link)
     ("images/artists-2.jpg", "Press release headline two — caption goes here", "#"),
     ("images/artists-3.jpg", "Press release headline three — caption goes here", "#"),
 ]
+
+NEWS = [  # newest first. (image, date, title, artist, summary, link)
+    # The first 3 also show in the News page gallery and the home page "Recent" row.
+    ("images/artists-1.jpg", "December 5, 2026", "Announcement title 1", "bloodsports",
+     "A one- or two-sentence summary of the announcement goes here, giving readers the gist before they click through.", "#"),
+    ("images/artists-2.jpg", "November 21, 2026", "Announcement title 2", "Family Vision",
+     "A one- or two-sentence summary of the announcement goes here, giving readers the gist before they click through.", "#"),
+    ("images/artists-3.jpg", "November 7, 2026", "Announcement title 3", "Victoryland",
+     "A one- or two-sentence summary of the announcement goes here, giving readers the gist before they click through.", "#"),
+    ("images/artists/face-of-ancient-gallery-wide.jpg", "October 24, 2026", "Announcement title 4", "face of ancient gallery",
+     "A one- or two-sentence summary of the announcement goes here, giving readers the gist before they click through.", "#"),
+    ("images/artists/proun-wide.jpg", "October 10, 2026", "Announcement title 5", "proun",
+     "A one- or two-sentence summary of the announcement goes here, giving readers the gist before they click through.", "#"),
+    ("images/artists/bloodsports-wide.jpg", "September 26, 2026", "Announcement title 6", "bloodsports",
+     "A one- or two-sentence summary of the announcement goes here, giving readers the gist before they click through.", "#"),
+]
+NEWS_GALLERY = 3  # how many of the newest announcements rotate in the News page gallery
 
 PRODUCTS = [  # (name, price, category: "vinyl" or "cd")
     ("Product name 1", "$00.00", "vinyl"),
@@ -44,7 +61,7 @@ STAR = ('<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 C53 36 64 
 def socials(p):
     return f'''        <a href="https://www.instagram.com/goodenglishrecords" target="_blank" rel="noopener" aria-label="Instagram"><img src="{p}icons/instagram.svg" alt=""></a>
         <a href="https://www.tiktok.com/@goodenglishrecords" target="_blank" rel="noopener" aria-label="TikTok"><img src="{p}icons/tiktok.svg" alt=""></a>
-        <a href="#" aria-label="Bandcamp"><img src="{p}icons/bandcamp.svg" alt=""></a>
+        <a href="https://goodenglishrecords.bandcamp.com/" target="_blank" rel="noopener" aria-label="Bandcamp"><img src="{p}icons/bandcamp.svg" alt=""></a>
         <a href="#" aria-label="YouTube"><img src="{p}icons/youtube.svg" alt=""></a>'''
 
 
@@ -105,6 +122,13 @@ def artist_cards(p, cls):
       </a>''' for name, slug in ARTISTS)
 
 
+def release_cards(p):
+    return "\n".join(f'''      <a class="artist release" href="{p}store.html?filter={cat}">
+        <div class="artist-img"></div>
+        <p>{n}<span class="release-price">{price}</span></p>
+      </a>''' for n, price, cat in PRODUCTS)
+
+
 def signup(extra_class=""):
     return f'''<div class="signup {extra_class}">
       <h2 class="signup-title">Join the Newsletter</h2>
@@ -123,12 +147,12 @@ def home(p):
                        for i, (s, c, l) in enumerate(SLIDES))
     stars = "\n".join(f'      <button class="star{" active" if i == 0 else ""}" aria-label="Show photo {i + 1}">{STAR}</button>'
                       for i in range(len(SLIDES)))
-    press = "\n".join(f'''      <a class="press-card" href="#">
-        <div class="press-img"><img src="{s}" alt=""></div>
-        <p class="press-date">Month DD, 2026</p>
-        <h3>Press release title {i + 1}</h3>
-        <p class="press-summary">A one- or two-sentence summary of the announcement goes here, giving readers the gist before they click through.</p>
-      </a>''' for i, (s, _, _) in enumerate(SLIDES))
+    press = "\n".join(f'''      <a class="press-card" href="{l}">
+        <div class="press-img"><img src="{img}" alt=""></div>
+        <p class="press-date">{d}</p>
+        <h3>{t}</h3>
+        <p class="press-summary">{sm}</p>
+      </a>''' for img, d, t, a, sm, l in NEWS[:3])
     return f'''  <section class="banner-wrap" aria-label="Featured press">
     <div class="banner">
 {slides}
@@ -148,8 +172,15 @@ def home(p):
 
   <section class="section section-dark">
     <h2 class="section-title">Artists</h2>
-    <div class="artist-grid">
+    <div class="tile-row">
 {artist_cards(p, "")}
+    </div>
+  </section>
+
+  <section class="section section-releases">
+    <h2 class="section-title">New Releases</h2>
+    <div class="tile-row">
+{release_cards(p)}
     </div>
   </section>
 
@@ -169,6 +200,45 @@ def home(p):
       <p class="newsletter-thanks">Thanks for joining.</p>
     </div>
   </div>'''
+
+
+# ---------- News ----------
+def news(p):
+    feat = NEWS[:NEWS_GALLERY]
+    slides = "\n".join(f'        <a class="slide{" active" if i == 0 else ""}" href="{l}" data-caption="{t} — {a}"><img src="{p}{img}" alt="{t}"></a>'
+                        for i, (img, d, t, a, sm, l) in enumerate(feat))
+    stars = "\n".join(f'        <button class="star{" active" if i == 0 else ""}" aria-label="Show announcement {i + 1}">{STAR}</button>'
+                       for i in range(len(feat)))
+    items = "\n".join(f'''      <li>
+        <a class="news-item" href="{l}">
+          <div class="news-img"><img src="{p}{img}" alt=""></div>
+          <div class="news-text">
+            <h3>{t}</h3>
+            <p class="news-meta"><span>{d}</span><span>{a}</span></p>
+            <p class="news-summary">{sm}</p>
+          </div>
+        </a>
+      </li>''' for img, d, t, a, sm, l in NEWS)
+    return f'''  <main class="news-page">
+    <section class="news-gallery" aria-label="Featured announcements">
+      <div class="news-frame">
+{slides}
+      </div>
+      <div class="news-bar">
+        <p class="news-caption" aria-live="polite"></p>
+        <div class="stars">
+{stars}
+        </div>
+      </div>
+    </section>
+
+    <section class="news-all">
+      <h2 class="section-title">All News</h2>
+      <ul class="news-list">
+{items}
+      </ul>
+    </section>
+  </main>'''
 
 
 # ---------- Artists ----------
@@ -265,12 +335,6 @@ def contact(p):
       <p class="contact-email"><a href="mailto:{EMAIL}">{EMAIL}</a></p>
       {signup("signup-left")}
     </div>
-    <form class="contact-form" data-to="{EMAIL}">
-      <label>Name<input type="text" name="name" required></label>
-      <label>Email<input type="email" name="email" required></label>
-      <label>Message<textarea name="message" rows="7" required></textarea></label>
-      <button type="submit">Send</button>
-    </form>
   </main>'''
 
 
@@ -279,4 +343,5 @@ page("artists.html", "Artists — Good English Records", "Artists", artists)
 for name, slug in ARTISTS:
     page(f"artists/{slug}.html", f"{name} — Good English Records", "Artists", artist_page(name, slug))
 page("store.html", "Store — Good English Records", "Store", store)
+page("news.html", "News — Good English Records", "News", news)
 page("contact.html", "Contact — Good English Records", "Contact", contact)
