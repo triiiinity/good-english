@@ -44,7 +44,7 @@ STAR = ('<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 C53 36 64 
 def socials(p):
     return f'''        <a href="https://www.instagram.com/goodenglishrecords" target="_blank" rel="noopener" aria-label="Instagram"><img src="{p}icons/instagram.svg" alt=""></a>
         <a href="https://www.tiktok.com/@goodenglishrecords" target="_blank" rel="noopener" aria-label="TikTok"><img src="{p}icons/tiktok.svg" alt=""></a>
-        <a href="#" aria-label="Bandcamp"><img src="{p}icons/bandcamp.svg" alt=""></a>
+        <a href="https://goodenglishrecords.bandcamp.com/" target="_blank" rel="noopener" aria-label="Bandcamp"><img src="{p}icons/bandcamp.svg" alt=""></a>
         <a href="#" aria-label="YouTube"><img src="{p}icons/youtube.svg" alt=""></a>'''
 
 
