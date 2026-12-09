@@ -75,6 +75,44 @@ document.querySelectorAll('.banner, .news-gallery').forEach(function (root) {
   if (match) apply(match);
 })();
 
+// Artists page: when there are more artists than fit, the row of squares
+// slowly scrolls left on its own and loops. Hovering pauses it.
+(function () {
+  const vp = document.querySelector('.artist-viewport');
+  if (!vp) return;
+  const row = vp.querySelector('.artist-row');
+  const items = Array.from(row.children);
+  if (row.scrollWidth <= vp.clientWidth + 1) return; // everything fits: stay still
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { vp.classList.add('scrollable'); return; }
+
+  // A second copy of the squares follows the first so the loop has no gap
+  items.forEach((el) => {
+    const copy = el.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    copy.tabIndex = -1;
+    row.appendChild(copy);
+  });
+
+  const SPEED = 30; // pixels per second
+  let x = 0, last = null, paused = false;
+  const setWidth = () => row.children[items.length].offsetLeft - row.children[0].offsetLeft;
+  const step = (t) => {
+    if (last !== null && !paused) {
+      x += ((t - last) / 1000) * SPEED;
+      const w = setWidth();
+      if (x >= w) x -= w;
+      row.style.transform = 'translateX(' + (-x) + 'px)';
+    }
+    last = t;
+    requestAnimationFrame(step);
+  };
+  vp.addEventListener('mouseenter', () => { paused = true; });
+  vp.addEventListener('mouseleave', () => { paused = false; });
+  vp.addEventListener('focusin', () => { paused = true; });
+  vp.addEventListener('focusout', () => { paused = false; });
+  requestAnimationFrame(step);
+})();
+
 // Artists page: hovering a name or photo highlights the matching pair
 (function () {
   const row = document.querySelector('.artist-row');

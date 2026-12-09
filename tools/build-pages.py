@@ -243,13 +243,17 @@ def news(p):
 
 # ---------- Artists ----------
 def artists(p):
-    squares = "\n".join(f'      <a href="{p}artists/{slug}.html" data-artist="{slug}"><div class="artist-img" style="background-image: url(\'{p}images/artists/{slug}.jpg\')"></div></a>'
+    squares = "\n".join(f'          <a href="{p}artists/{slug}.html" data-artist="{slug}"><div class="artist-img" style="background-image: url(\'{p}images/artists/{slug}.jpg\')"></div></a>'
                         for name, slug in ARTISTS)
     names = "\n".join(f'      <li><a href="{p}artists/{slug}.html" data-artist="{slug}">{name}</a></li>' for name, slug in ARTISTS)
     return f'''  <main class="artists-page">
-    <div class="artist-row">
+    <section class="artist-band" aria-label="Artist photos">
+      <div class="artist-viewport">
+        <div class="artist-row">
 {squares}
-    </div>
+        </div>
+      </div>
+    </section>
     <ul class="artist-names">
 {names}
     </ul>
